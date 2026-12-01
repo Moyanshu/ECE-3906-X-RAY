@@ -32,9 +32,9 @@ set_property -dict {PACKAGE_PIN E12 IOSTANDARD LVCMOS33 SLEW FAST DRIVE 12} [get
 
 # ---- 4. Status LEDs ----
 # Reuse the first three LED pin assignments from the supplied board document.
-set_property -dict {PACKAGE_PIN M14 IOSTANDARD LVCMOS33} [get_ports led_pll_locked]
-set_property -dict {PACKAGE_PIN M15 IOSTANDARD LVCMOS33} [get_ports led_fifo_has_data]
-set_property -dict {PACKAGE_PIN G14 IOSTANDARD LVCMOS33} [get_ports led_fifo_full]
+set_property -dict {PACKAGE_PIN M15 IOSTANDARD LVCMOS33} [get_ports led_pll_locked]
+set_property -dict {PACKAGE_PIN L14 IOSTANDARD LVCMOS33} [get_ports led_fifo_has_data]
+set_property -dict {PACKAGE_PIN M14 IOSTANDARD LVCMOS33} [get_ports led_fifo_full]
 
 # ---- 5. Asynchronous FTDI input timing exceptions ----
 # RXF# is synchronized by a two-register synchronizer in ft245_rx.v.
@@ -46,8 +46,5 @@ set_multicycle_path -setup 4 -from [get_ports {ft_data_in[*]}]
 set_multicycle_path -hold 3 -from [get_ports {ft_data_in[*]}]
 
 # ---- 6. Reset input ----
-# IMPORTANT:
-# rst_n is intentionally not assigned a PACKAGE_PIN here.
-# Obtain the exact pushbutton/reset pin from the schematic for your
-# specific Mimas A7 Mini revision, then add:
-# set_property -dict {PACKAGE_PIN <PIN> IOSTANDARD LVCMOS33} [get_ports rst_n]
+# BTN0 Reset Button
+set_property -dict {PACKAGE_PIN F5 IOSTANDARD LVCMOS15} [get_ports rst_btn]
