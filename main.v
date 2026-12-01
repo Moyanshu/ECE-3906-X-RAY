@@ -1,5 +1,5 @@
 module main(
-    input  wire       rst_n,
+    input  wire       rst_btn,
     input  wire       clk_100mhz_raw,
 
     // FT2232H FT245 asynchronous FIFO interface
@@ -28,6 +28,7 @@ wire       fifo_full;
 wire [7:0] fifo_rdata;
 wire       fifo_ren;
 wire       fifo_empty;
+wire rst_n = ~rst_btn;
 
 assign led_pll_locked    = pll_locked;
 assign led_fifo_full     = fifo_full;
